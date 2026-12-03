@@ -1,0 +1,1060 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Thẻ Học Tiếng Anh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: một cột hẹp 880px. Thanh bộ thẻ + tab + bộ lọc Bài/Nhóm ở trên, mỗi chế độ học là một khung riêng bên dưới. */
+:root{
+  --bg:#f2f4fa; --surface:#ffffff; --ink:#141a33; --muted:#59627f; --line:#dadfee;
+  --accent:#3347f0; --on-accent:#ffffff; --accent-soft:#e6e9ff;
+  --good:#12795a; --good-soft:#dff5ec; --bad:#c0304a; --bad-soft:#fde6ea; --star:#d98a00;
+  --f-display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1220; --surface:#181c31; --ink:#eceffb; --muted:#9aa3c2; --line:#2a3052;
+    --accent:#8d99ff; --on-accent:#0f1220; --accent-soft:#252c5c;
+    --good:#4cd6a0; --good-soft:#12362c; --bad:#ff7d93; --bad-soft:#401a25; --star:#ffb830;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --surface:#181c31; --ink:#eceffb; --muted:#9aa3c2; --line:#2a3052;
+  --accent:#8d99ff; --on-accent:#0f1220; --accent-soft:#252c5c;
+  --good:#4cd6a0; --good-soft:#12362c; --bad:#ff7d93; --bad-soft:#401a25; --star:#ffb830;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.app{max-width:880px;margin:0 auto;display:grid;gap:16px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.15}
+h2{font-size:1.4rem;font-weight:800}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{position:relative;width:34px;height:34px;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;width:24px;height:18px;border-radius:5px;border:2px solid var(--ink)}
+.mark::before{left:0;top:0;background:var(--accent-soft)}
+.mark::after{right:0;bottom:0;background:var(--accent);border-color:var(--accent)}
+h1{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+.deckpick{display:flex;align-items:center;gap:8px;min-width:0}
+.deckpick label,.fl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+select,input[type=text],textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+select{max-width:min(100%,60vw)}
+textarea{width:100%;resize:vertical;font-family:var(--f-mono);font-size:.88rem;line-height:1.6}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--ink)}
+
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{background:none;border:0;padding:7px 12px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted)}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.fsel{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.fsel select{padding:7px 10px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:16px}
+.row2{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.muted{color:var(--muted);font-size:.9rem}
+.file{display:inline-block}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.guide div{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.guide b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.guide code{font-family:var(--f-mono);font-size:.82rem;overflow-wrap:anywhere}
+.pv{font-family:var(--f-mono);font-size:.84rem;color:var(--muted)}
+.targets{display:flex;flex-wrap:wrap;gap:16px;align-items:center;border:0;padding:0;margin:0}
+.targets label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.targets input[type=radio]{accent-color:var(--accent)}
+.pos{display:inline-block;font-family:var(--f-mono);font-size:.78rem;font-weight:500;line-height:1;padding:3px 6px;border:1px solid currentColor;border-radius:6px;color:var(--accent);vertical-align:middle;margin-left:4px}
+.pos.plus{color:var(--star)}
+
+/* Thẻ lật */
+.progress{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.count{font-family:var(--f-mono);font-size:.84rem;color:var(--muted);white-space:nowrap}
+.scene{perspective:1200px}
+.card3d{position:relative;height:clamp(240px,40vh,330px);transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.card3d.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;
+  padding:40px 24px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft);border-color:var(--accent)}
+.face .t{font-family:var(--f-display);font-weight:600;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.25;overflow-wrap:anywhere}
+.face .tag{position:absolute;top:12px;left:16px;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.face .meta{position:absolute;bottom:12px;left:16px;right:16px;font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{background:none;border:0;cursor:pointer;color:var(--muted);font-size:1.15rem;padding:6px 8px;border-radius:8px}
+.iconbtn:hover{color:var(--accent)}
+.iconbtn.on{color:var(--star)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hintkeys{text-align:center;color:var(--muted);font-size:.82rem}
+kbd{font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+
+/* Trắc nghiệm + gõ */
+.q{font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,4.5vw,2rem);line-height:1.3;overflow-wrap:anywhere}
+.qwrap{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.qmeta{font-size:.78rem;color:var(--muted)}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;cursor:pointer}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .n{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;width:24px;height:24px;display:grid;place-items:center;flex:none}
+.choice span:last-child{min-width:0;overflow-wrap:anywhere}
+.choice.ok{background:var(--good-soft);border-color:var(--good)}
+.choice.no{background:var(--bad-soft);border-color:var(--bad)}
+.choice:disabled{cursor:default}
+.type-in{width:100%;font-size:1.1rem;padding:12px 14px}
+.verdict{border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.verdict.ok{background:var(--good-soft);color:var(--good)}
+.verdict.no{background:var(--bad-soft);color:var(--bad)}
+.verdict strong{font-weight:700}
+.verdict span{color:var(--ink);overflow-wrap:anywhere}
+.big{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1}
+.sum{display:grid;gap:14px;text-align:center;justify-items:center}
+.wronglist{width:100%;text-align:left;display:grid;gap:6px;max-height:320px;overflow:auto}
+.wronglist div{border-top:1px solid var(--line);padding-top:6px;overflow-wrap:anywhere}
+
+/* Danh sách */
+.cardrow{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px 8px;align-items:center}
+.cardrow input{width:100%}
+.c-star{grid-column:1} .c-front{grid-column:2} .c-back{grid-column:3} .c-del{grid-column:4}
+.c-meta{grid-column:2 / 4;font-size:.78rem;color:var(--muted);margin-top:-2px;padding-bottom:6px}
+.cardrow.head{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cardrow.add{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.list{display:grid;gap:6px}
+.exp{font-family:var(--f-mono);font-size:.84rem}
+.empty{text-align:center;display:grid;gap:12px;justify-items:center;padding:24px 8px}
+@media (max-width:560px){
+  .cardrow{grid-template-columns:auto 1fr auto}
+  .cardrow .c-star{grid-column:1;grid-row:1 / span 3}
+  .cardrow .c-front{grid-column:2;grid-row:1}
+  .cardrow .c-back{grid-column:2;grid-row:2}
+  .cardrow .c-meta{grid-column:2;grid-row:3}
+  .cardrow .c-del{grid-column:3;grid-row:1 / span 3}
+  .cardrow.head{display:none}
+}
+@media (prefers-reduced-motion:reduce){.card3d,.bar i{transition:none}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><h1>Thẻ Học Tiếng Anh</h1></div>
+    <div class="deckpick"><label for="deckSel">Bộ thẻ</label><select id="deckSel"></select></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Chế độ">
+    <button class="tab" role="tab" data-v="make">Tạo thẻ</button>
+    <button class="tab" role="tab" data-v="flash">Thẻ học</button>
+    <button class="tab" role="tab" data-v="quiz">Trắc nghiệm</button>
+    <button class="tab" role="tab" data-v="type">Gõ đáp án</button>
+    <button class="tab" role="tab" data-v="list">Danh sách</button>
+  </nav>
+
+  <div class="opts" id="opts" hidden>
+    <span class="seg" id="dirSeg" role="group" aria-label="Hiện trước">
+      <button id="dirFront" aria-pressed="true">Từ trước</button>
+      <button id="dirBack" aria-pressed="false">Nghĩa trước</button>
+    </span>
+    <label class="chk" id="starChk" for="onlyStar"><input type="checkbox" id="onlyStar">Chỉ thẻ gắn sao</label>
+    <label class="fsel" id="lessonWrap" for="fLesson"><span class="fl">Bài</span><select id="fLesson"></select></label>
+    <label class="fsel" id="groupWrap" for="fGroup"><span class="fl">Nhóm</span><select id="fGroup"></select></label>
+  </div>
+
+  <section id="v-make" class="panel" hidden>
+    <div>
+      <h2>Thêm tài liệu mới</h2>
+      <p class="muted" style="margin-top:6px">Chọn file CSV có các cột Bài, Nhóm, Từ / cụm từ, Nghĩa: trang tự tách theo bài, nhóm và loại từ. Cũng có thể dán danh sách từ, mỗi dòng một thẻ.</p>
+    </div>
+    <div class="guide">
+      <div><b>File CSV có tiêu đề</b><code>Bài,Nhóm,Từ / cụm từ,Nghĩa<br>BÀI 1,Từ trong bài,heat (n),nhiệt độ</code></div>
+      <div><b>Danh sách từ - nghĩa</b><code>luggage - hành lý<br>passport: hộ chiếu</code></div>
+      <div><b>Câu điền khuyết</b><code>Keep your passport with you.</code></div>
+    </div>
+    <textarea id="src" rows="8" aria-label="Tài liệu" placeholder="Dán nội dung vào đây hoặc chọn file CSV"></textarea>
+    <div class="row2">
+      <label class="btn file" for="fileIn">Chọn file .csv hoặc .txt<input type="file" id="fileIn" accept=".txt,.csv,.tsv,.md,text/plain,text/csv"></label>
+      <label for="sep" class="muted">Dấu phân cách (cho danh sách dán)</label>
+      <select id="sep">
+        <option value="auto">Tự nhận biết</option>
+        <option value="tab">Tab</option>
+        <option value="comma">Dấu phẩy (,)</option>
+        <option value="dash">Dấu gạch ( - )</option>
+        <option value="colon">Dấu hai chấm (:)</option>
+        <option value="equal">Dấu bằng (=)</option>
+        <option value="pipe">Dấu gạch đứng (|)</option>
+        <option value="semi">Dấu chấm phẩy (;)</option>
+        <option value="none">Không có, tạo toàn bộ thẻ điền từ</option>
+      </select>
+    </div>
+    <p class="muted">File Word hoặc PDF: mở file, chọn và sao chép nội dung rồi dán vào ô trên.</p>
+    <fieldset class="targets">
+      <label for="tNew"><input type="radio" name="target" id="tNew" value="new" checked>Tạo bộ thẻ mới</label>
+      <label for="tAdd"><input type="radio" name="target" id="tAdd" value="add">Thêm vào bộ đang chọn</label>
+      <input type="text" id="newName" placeholder="Tên bộ thẻ" aria-label="Tên bộ thẻ mới">
+    </fieldset>
+    <p class="pv" id="pv" aria-live="polite"></p>
+    <div class="row2"><button class="btn primary" id="makeBtn" type="button">Tạo thẻ học</button></div>
+  </section>
+
+  <section id="v-flash" class="panel" hidden><div id="flashBox"></div></section>
+  <section id="v-quiz" class="panel" hidden><div id="quizBox"></div></section>
+  <section id="v-type" class="panel" hidden><div id="typeBox"></div></section>
+
+  <section id="v-list" class="panel" hidden>
+    <div class="row2" style="justify-content:space-between">
+      <h2>Danh sách thẻ</h2>
+      <span class="count" id="cnt"></span>
+    </div>
+    <div class="row2">
+      <label for="deckName" class="muted">Tên bộ</label>
+      <input type="text" id="deckName" style="flex:1;min-width:160px">
+      <button class="btn" id="copyAll" type="button">Sao chép dạng văn bản</button>
+      <button class="btn danger" id="delDeck" type="button">Xóa bộ thẻ</button>
+    </div>
+    <textarea id="exp" class="exp" rows="6" readonly hidden aria-label="Văn bản đã xuất"></textarea>
+    <input type="text" id="q" placeholder="Tìm từ hoặc nghĩa" aria-label="Tìm trong danh sách">
+    <div class="list">
+      <div class="cardrow head"><span></span><span>Từ / cụm từ</span><span>Nghĩa</span><span></span></div>
+      <div class="cardrow add">
+        <span class="c-star"></span>
+        <input type="text" class="c-front" id="addFront" placeholder="Từ mới" aria-label="Từ hoặc cụm từ mới">
+        <input type="text" class="c-back" id="addBack" placeholder="Nghĩa" aria-label="Nghĩa của từ mới">
+        <button class="btn c-del" id="addBtn" type="button">Thêm</button>
+      </div>
+      <div id="rows" class="list"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'thehoc.v1';
+  var VOCAB_ID = 'vocab-3bai';
+  var uid = function(){ return Math.random().toString(36).slice(2,9); };
+  var S = { decks: [], cur: null, dir: 'front', onlyStar: false, lesson: '', group: '', vocabSeeded: false };
+  var view = 'make', fs = null, qz = null, ty = null;
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  function load(){
+    try{
+      var r = localStorage.getItem(KEY);
+      if(r){ var o = JSON.parse(r); if(o && Array.isArray(o.decks)){ S = Object.assign(S, o); } }
+    }catch(e){}
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function uniq(arr){ var o = []; arr.forEach(function(x){ if(x && o.indexOf(x) < 0) o.push(x); }); return o; }
+
+  var SAMPLE_TEXT = 'luggage - hành lý\nitinerary - lịch trình\nPlease keep your passport with you at all times.';
+  var VOCAB_CSV = `Bài,Nhóm,Từ / cụm từ,Nghĩa
+BÀI 1: AIR CONDITIONING,Từ trong bài,printing plant (n),nhà máy in ấn
+BÀI 1: AIR CONDITIONING,Từ trong bài,fluctuation (n) [+],"sự dao động, biến động"
+BÀI 1: AIR CONDITIONING,Từ trong bài,heat (n),nhiệt độ
+BÀI 1: AIR CONDITIONING,Từ trong bài,temperature (n),nhiệt độ
+BÀI 1: AIR CONDITIONING,Từ trong bài,moisture (n),độ ẩm
+BÀI 1: AIR CONDITIONING,Từ trong bài,humidity (n),độ ẩm
+BÀI 1: AIR CONDITIONING,Từ trong bài,keep + V-ing,liên tục làm gì đó
+BÀI 1: AIR CONDITIONING,Từ trong bài,invention (n),phát minh
+BÀI 1: AIR CONDITIONING,Từ trong bài,textiles (n),dệt may
+BÀI 1: AIR CONDITIONING,Từ trong bài,pharmaceuticals (n),dược phẩm
+BÀI 1: AIR CONDITIONING,Từ trong bài,improve (v),cải thiện
+BÀI 1: AIR CONDITIONING,Từ trong bài,similar to,giống với
+BÀI 1: AIR CONDITIONING,Từ trong bài,widespread (adj),rộng rãi
+BÀI 1: AIR CONDITIONING,Từ trong bài,luxury (n) [+],sự xa xỉ
+BÀI 1: AIR CONDITIONING,Từ trong bài,industry (n),ngành công nghiệp
+BÀI 1: AIR CONDITIONING,Từ trong bài,message (n),thông điệp
+BÀI 1: AIR CONDITIONING,Từ trong bài,typist (n),nhân viên đánh máy
+BÀI 1: AIR CONDITIONING,Từ trong bài,output (n),sản lượng
+BÀI 1: AIR CONDITIONING,Từ trong bài,regular (adj),bình thường
+BÀI 1: AIR CONDITIONING,Từ trong bài,conditions (n),điều kiện
+BÀI 1: AIR CONDITIONING,Từ trong bài,carry out,tiến hành
+BÀI 1: AIR CONDITIONING,Từ trong bài,contributor (n),yếu tố/người đóng góp
+BÀI 1: AIR CONDITIONING,Từ trong bài,efficiency (n),hiệu suất
+BÀI 1: AIR CONDITIONING,Từ trong bài,critic (n),người chỉ trích
+BÀI 1: AIR CONDITIONING,Từ trong bài,factor (n),yếu tố
+BÀI 1: AIR CONDITIONING,Từ trong bài,unfortunately (adv),không may
+BÀI 1: AIR CONDITIONING,Từ trong bài,lead to,dẫn đến
+BÀI 1: AIR CONDITIONING,Từ trong bài,admit (v),thừa nhận
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,aim (n),mục tiêu
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,set up,sáng lập
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,solve problems,giải quyết vấn đề
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,factory (n),nhà máy
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,paper (n),giấy
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,consider (v),"xem là, cho rằng"
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,necessary (adj),cần thiết
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,inefficient (adj),không hiệu quả
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,complicated (adj),phức tạp
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,refuse (v),"từ chối, phản đối"
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,afford (v),đủ khả năng chi trả
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,suitable (adj),phù hợp
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,produce (v),"sản xuất, tạo ra"
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,compare (v),so sánh
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,type (n),"kiểu, loại"
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,persuade (v),thuyết phục (đọc: pờ-sờ-quây-đ)
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,encourage (v),khuyến khích
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,employee (n),người lao động
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,damage (n/v),tổn hại
+BÀI 1: AIR CONDITIONING,Từ trong câu hỏi,in future,trong tương lai
+BÀI 1: AIR CONDITIONING,Ghi chú thêm,known as,được biết đến như là
+BÀI 1: AIR CONDITIONING,Ghi chú thêm,rectangle (n),hình chữ nhật
+BÀI 2: RUBIK'S CUBE,Từ trong bài,cube (n),khối lập phương
+BÀI 2: RUBIK'S CUBE,Từ trong bài,puzzle (n),trò chơi giải đố
+BÀI 2: RUBIK'S CUBE,Từ trong bài,sculpture (n),điêu khắc
+BÀI 2: RUBIK'S CUBE,Từ trong bài,architecture (n),kiến trúc
+BÀI 2: RUBIK'S CUBE,Từ trong bài,interior design,thiết kế nội thất
+BÀI 2: RUBIK'S CUBE,Từ trong bài,preliminary work,công việc sơ bộ
+BÀI 2: RUBIK'S CUBE,Từ trong bài,be called,được gọi là
+BÀI 2: RUBIK'S CUBE,Từ trong bài,be inspired by,lấy cảm hứng từ
+BÀI 2: RUBIK'S CUBE,Từ trong bài,geometric (adj),thuộc hình học
+BÀI 2: RUBIK'S CUBE,Từ trong bài,tangram (n),trò xếp hình tangram
+BÀI 2: RUBIK'S CUBE,Từ trong bài,consist of,bao gồm
+BÀI 2: RUBIK'S CUBE,Từ trong bài,triangle (n),hình tam giác
+BÀI 2: RUBIK'S CUBE,Từ trong bài,square (n),hình vuông
+BÀI 2: RUBIK'S CUBE,Từ trong bài,parallelogram (n),hình bình hành
+BÀI 2: RUBIK'S CUBE,Từ trong bài,various (adj),"nhiều, đa dạng (= many)"
+BÀI 2: RUBIK'S CUBE,Từ trong bài,combine (v),kết hợp
+BÀI 2: RUBIK'S CUBE,Từ trong bài,shape / figure (n),hình dạng
+BÀI 2: RUBIK'S CUBE,Từ trong bài,unlike (prep),không giống
+BÀI 2: RUBIK'S CUBE,Từ trong bài,two-dimensional (adj),hai chiều
+BÀI 2: RUBIK'S CUBE,Từ trong bài,three-dimensional (adj),ba chiều
+BÀI 2: RUBIK'S CUBE,Từ trong bài,investigate (v),"nghiên cứu, điều tra"
+BÀI 2: RUBIK'S CUBE,Từ trong bài,form (n),hình khối
+BÀI 2: RUBIK'S CUBE,Từ trong bài,produce (v),tạo ra
+BÀI 2: RUBIK'S CUBE,Từ trong bài,design (n),thiết kế
+BÀI 2: RUBIK'S CUBE,Từ trong bài,be made up of,bao gồm
+BÀI 2: RUBIK'S CUBE,Từ trong bài,layer (n),lớp
+BÀI 2: RUBIK'S CUBE,Từ trong bài,turn / twist (v),xoay
+BÀI 2: RUBIK'S CUBE,Từ trong bài,direction (n),hướng
+BÀI 2: RUBIK'S CUBE,Từ trong bài,any,bất kì
+BÀI 2: RUBIK'S CUBE,Từ trong bài,except (prep),ngoại trừ
+BÀI 2: RUBIK'S CUBE,Từ trong bài,diagonally (adv),theo đường chéo
+BÀI 2: RUBIK'S CUBE,Từ trong bài,ensure (v),đảm bảo
+BÀI 2: RUBIK'S CUBE,Từ trong bài,independently (adv),một cách độc lập
+BÀI 2: RUBIK'S CUBE,Từ trong bài,fall apart,"bị rời ra, tan rã"
+BÀI 2: RUBIK'S CUBE,Từ trong bài,attempt to,cố gắng
+BÀI 2: RUBIK'S CUBE,Từ trong bài,join (v),"gắn, nối"
+BÀI 2: RUBIK'S CUBE,Từ trong bài,elastic band (n),dây chun
+BÀI 2: RUBIK'S CUBE,Từ trong bài,prove to be impossible,hóa ra là không thể
+BÀI 2: RUBIK'S CUBE,Từ trong bài,solve the problem,giải quyết vấn đề
+BÀI 2: RUBIK'S CUBE,Từ trong bài,assemble (v),lắp ráp
+BÀI 2: RUBIK'S CUBE,Từ trong bài,rounded (adj),được bo tròn
+BÀI 2: RUBIK'S CUBE,Từ trong bài,interior (n),phần bên trong
+BÀI 2: RUBIK'S CUBE,Từ trong bài,permit (v),cho phép
+BÀI 2: RUBIK'S CUBE,Từ trong bài,smoothly (adv),trơn tru
+BÀI 2: RUBIK'S CUBE,Từ trong bài,experiment with,thử nghiệm
+BÀI 2: RUBIK'S CUBE,Từ trong bài,mark (v),đánh dấu
+BÀI 2: RUBIK'S CUBE,Từ trong bài,end up with,cuối cùng chọn
+BÀI 2: RUBIK'S CUBE,Từ trong bài,solution (n),giải pháp
+BÀI 2: RUBIK'S CUBE,Từ trong bài,object (n),mục tiêu
+BÀI 2: RUBIK'S CUBE,Từ trong bài,identical (adj),"giống hệt, cùng một"
+BÀI 2: RUBIK'S CUBE,Từ trong bài,colour (n),màu sắc
+BÀI 2: RUBIK'S CUBE,Từ trong bài,take out a patent,đăng ký bằng sáng chế
+BÀI 2: RUBIK'S CUBE,Từ trong bài,manufacture (v),sản xuất
+BÀI 2: RUBIK'S CUBE,Từ trong bài,come to the attention of,thu hút sự chú ý của
+BÀI 2: RUBIK'S CUBE,Từ trong bài,businessman (n),doanh nhân
+BÀI 2: RUBIK'S CUBE,Từ trong bài,demonstrate (v),"trình bày, thuyết minh"
+BÀI 2: RUBIK'S CUBE,Từ trong bài,toy fair (n),hội chợ đồ chơi
+BÀI 2: RUBIK'S CUBE,Từ trong bài,expert (n),chuyên gia
+BÀI 2: RUBIK'S CUBE,Từ trong bài,persuade (v),thuyết phục
+BÀI 2: RUBIK'S CUBE,Từ trong bài,manufacturer (n),nhà sản xuất
+BÀI 2: RUBIK'S CUBE,Từ trong bài,rename (v),đổi tên
+BÀI 2: RUBIK'S CUBE,Từ trong bài,inventor (n),người phát minh
+BÀI 2: RUBIK'S CUBE,Từ trong bài,win - won (v),giành được
+BÀI 2: RUBIK'S CUBE,Từ trong bài,prize (n),giải thưởng
+BÀI 2: RUBIK'S CUBE,Từ trong bài,be believed to be,được cho là
+BÀI 2: RUBIK'S CUBE,Từ trong bài,best-selling (adj),bán chạy nhất
+BÀI 2: RUBIK'S CUBE,Từ trong bài,worldwide (adv),trên toàn thế giới
+BÀI 2: RUBIK'S CUBE,Họ từ (word family),invent (v) - invention (n) - inventor (n),
+BÀI 2: RUBIK'S CUBE,Họ từ (word family),name after,đặt tên theo
+BÀI 2: RUBIK'S CUBE,Họ từ (word family),fair (n),hội chợ
+BÀI 2: RUBIK'S CUBE,Họ từ (word family),fair (adj),công bằng
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,bee-eater (n),chim ăn ong
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,movement (n),chuyển động
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,continent (n),châu lục
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,diet (n),chế độ ăn
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,insect (n),côn trùng
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,flying insects,côn trùng bay
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,catch (v),bắt
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,return (v),quay trở lại
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,get rid of,loại bỏ (= remove)
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,poison (n),"chất độc, nọc độc"
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,efficiently (adv),hiệu quả
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,hit (v),đập
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,branch (n),cành cây
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,rub (v),chà xát
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,prey (n),con mồi
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,harmless (adj),vô hại
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,farmland (n),đất nông nghiệp
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,river valley (n),thung lũng sông
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,flock (n),đàn chim
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,follow (v),đi theo
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,tractor (n),máy kéo
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,come upon,bắt gặp
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,beehive (n),tổ ong
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,researcher (n),nhà nghiên cứu
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,stomach (n),dạ dày
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,pass the winter,trải qua mùa đông
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,cut off,"làm mất, cắt đứt"
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,source of food,nguồn thức ăn
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,late summer,cuối mùa hè
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,journey (n),hành trình
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,massive (adj),"to lớn, khổng lồ"
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,cross (v),băng qua
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,desert (n),sa mạc
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,wintering grounds,nơi trú đông
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,eastern (adj),phía đông
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,Mediterranean Sea,biển Địa Trung Hải
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,southern Africa,miền Nam châu Phi
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,risky (adj),đầy rủi ro
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,stratagem (n),"chiến lược, mưu kế"
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,migration (n),sự di cư
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,ornithologist (n),nhà điểu học
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,study (v),nghiên cứu
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,predator (n),động vật săn mồi
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,make it back,quay trở lại được
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,following spring,mùa xuân năm sau
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,build a nest,xây tổ
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,dig a tunnel,đào đường hầm
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,riverbank (n),bờ sông
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,move (v),di chuyển
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,soil (n),đất
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,weight (n),trọng lượng
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,nesting season,mùa làm tổ
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,help each other,giúp đỡ lẫn nhau
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,uncle (n),"chú, bác"
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,feed (v),cho ăn
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,chick (n),chim con
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,as soon as,ngay khi
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,egg (n),trứng
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,helper (n),con chim giúp đỡ
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,benefit (v),được hưởng lợi
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,provide (v),cung cấp
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,family line,dòng dõi gia đình
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,spectacular (adj),ngoạn mục
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,difficulty (n),khó khăn
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,avoid (v),tránh
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,along the way,dọc đường
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,affect (v),ảnh hưởng đến
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,find it harder to,cảm thấy khó hơn khi
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,as a result of,"do, kết quả của"
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,pesticide (n),thuốc trừ sâu
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,breeding site,địa điểm sinh sản
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,disappear (v),biến mất
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,be turned into,bị biến đổi thành
+BÀI 3: THE LIFE OF THE EUROPEAN BEE-EATER,Từ trong bài,concrete-walled canal,kênh có tường bê tông`;
+
+  /* ---------- Phân tích tài liệu ---------- */
+  function wc(s){ return s.trim().split(/\s+/).length; }
+  function unq(s){ return s.replace(/^"(.*)"$/, '$1').trim(); }
+  function cleanLine(l){ return l.replace(/^\s*(?:\d{1,3}[.)]|[-*•])\s+/, '').trim(); }
+  var SEPMAP = { tab:'\t', comma:',', dash:' - ', colon:':', equal:'=', pipe:'|', semi:';' };
+
+  function trySplit(line, s){
+    var i = line.indexOf(s);
+    if(i <= 0) return null;
+    var a = unq(line.slice(0,i)), b = unq(line.slice(i+s.length));
+    return (a && b) ? [a,b] : null;
+  }
+  function splitLine(line, sep){
+    if(sep === 'none') return null;
+    if(sep !== 'auto'){
+      var r0 = trySplit(line, SEPMAP[sep]);
+      if(!r0 && sep === 'dash') r0 = trySplit(line, '-');
+      return r0;
+    }
+    var strong = ['\t','|',' = '], i, r;
+    for(i=0;i<strong.length;i++){ r = trySplit(line, strong[i]); if(r) return r; }
+    var soft = [' - ',' – ',' — ',':','='];
+    for(i=0;i<soft.length;i++){ r = trySplit(line, soft[i]); if(r && wc(r[0]) <= 6) return r; }
+    return null;
+  }
+  function makeCloze(line){
+    var words = line.match(/[A-Za-z][A-Za-z'-]{3,}/g);
+    if(!words || wc(line) < 4) return null;
+    var w = words.reduce(function(a,b){ return b.length > a.length ? b : a; });
+    var re = new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
+    return { front: line.replace(re, '_____'), back: w, say: line, cloze: true };
+  }
+  function ckey(c){ return [c.lesson || '', c.front.toLowerCase(), c.pos || ''].join('|'); }
+  function parseText(raw, sep){
+    var lines = raw.split(/\r?\n/).map(cleanLine).filter(Boolean);
+    var out = [], pairs = 0, clozes = 0, skipped = 0, seen = {};
+    lines.forEach(function(line){
+      var p = splitLine(line, sep), c = null;
+      if(p){ c = { front: p[0], back: p[1] }; }
+      else { c = makeCloze(line); if(c) c.isCloze = true; else skipped++; }
+      if(c){
+        var k = ckey(c);
+        if(!seen[k]){ seen[k] = 1; out.push(c); if(c.isCloze) clozes++; else pairs++; }
+      }
+    });
+    return { cards: out, pairs: pairs, clozes: clozes, skipped: skipped, lessons: 0 };
+  }
+
+  /* CSV có tiêu đề: Bài, Nhóm, Từ / cụm từ, Nghĩa */
+  function parseCsv(t, d){
+    var rows = [], row = [], f = '', q = false, i = 0, n = t.length, ch;
+    for(; i < n; i++){
+      ch = t.charAt(i);
+      if(q){
+        if(ch === '"'){ if(t.charAt(i+1) === '"'){ f += '"'; i++; } else { q = false; } }
+        else { f += ch; }
+      } else if(ch === '"' && f === ''){ q = true; }
+      else if(ch === d){ row.push(f); f = ''; }
+      else if(ch === '\n' || ch === '\r'){
+        if(ch === '\r' && t.charAt(i+1) === '\n') i++;
+        row.push(f); f = ''; rows.push(row); row = [];
+      } else { f += ch; }
+    }
+    if(f !== '' || row.length){ row.push(f); rows.push(row); }
+    return rows;
+  }
+  function splitTerm(t){
+    var plus = false, pos = '';
+    t = t.replace(/\s*\[\+\]\s*/g, function(){ plus = true; return ' '; }).trim();
+    var m = t.match(/^(.*?)\s*\(([a-z]{1,5}(?:\s*\/\s*[a-z]{1,5})?)\)\s*$/i);
+    if(m && m[1] && !/\([a-z\/]{1,5}\)/i.test(m[1])){ t = m[1].trim(); pos = m[2].replace(/\s+/g, ''); }
+    return { term: t, pos: pos, plus: plus };
+  }
+  function parseStructured(raw){
+    var first = (raw.replace(/^﻿/, '').split(/\r?\n/, 1)[0]) || '';
+    if(first.indexOf(',') < 0 && first.indexOf('\t') < 0) return null;
+    var delim = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+    var rows = parseCsv(raw.replace(/^﻿/, ''), delim);
+    if(rows.length < 1) return null;
+    var h = rows[0].map(function(x){ return x.toLowerCase().trim(); });
+    function find(re, skip){ for(var i=0;i<h.length;i++){ if(i !== skip && re.test(h[i])) return i; } return -1; }
+    var iM = find(/(nghĩa|nghia|meaning|definition|vietnamese|dịch)/, -1);
+    var iT = find(/(từ|\btu\b|term|word|english|front)/, iM);
+    var iL = find(/^(bài|bai|lesson|unit)/, -1);
+    var iG = find(/(nhóm|nhom|group|category)/, -1);
+    var startRow = 1;
+    if(iM < 0 || iT < 0){
+      /* Không có dòng tiêu đề: nhận ra qua cột đầu bắt đầu bằng "Bài ..." và 4 cột (hoặc 3 cột không có Nhóm) */
+      var data = rows.filter(function(rw){ return rw.join('').trim(); });
+      var okRows = data.length > 0 && data.every(function(rw){
+        return (rw.length === 4 || rw.length === 3) && /^\s*(bài|bai|lesson|unit)\b/i.test(rw[0]);
+      });
+      if(!okRows) return null;
+      startRow = 0; iL = 0;
+      if(data[0].length === 4){ iG = 1; iT = 2; iM = 3; } else { iG = -1; iT = 1; iM = 2; }
+    }
+    var out = [], seen = {}, skipped = 0;
+    for(var r=startRow; r<rows.length; r++){
+      var cells = rows[r], term = (cells[iT] || '').trim();
+      if(!term){ if(cells.join('').trim()) skipped++; continue; }
+      var sp = splitTerm(term), mean = (cells[iM] || '').trim(), note = false;
+      var group = iG >= 0 ? (cells[iG] || '').trim() : '';
+      if(!mean){ mean = group || 'Ghi chú'; note = true; }
+      var c = { front: sp.term, back: mean };
+      if(sp.pos) c.pos = sp.pos;
+      if(sp.plus) c.plus = true;
+      if(iL >= 0 && (cells[iL] || '').trim()) c.lesson = cells[iL].trim();
+      if(group) c.group = group;
+      if(note) c.note = true;
+      var k = ckey(c);
+      if(!seen[k]){ seen[k] = 1; out.push(c); }
+    }
+    if(!out.length) return null;
+    return { cards: out, pairs: out.length, clozes: 0, skipped: skipped, lessons: uniq(out.map(function(c){ return c.lesson; })).length, structured: true };
+  }
+  function parseAny(raw, sep){ return parseStructured(raw) || parseText(raw, sep); }
+
+  /* ---------- Truy cập bộ thẻ ---------- */
+  function deck(){
+    var d = S.decks.find(function(x){ return x.id === S.cur; });
+    if(!d){ d = S.decks[0]; S.cur = d.id; }
+    return d;
+  }
+  function filt(cards){
+    return cards.filter(function(c){ return (!S.lesson || c.lesson === S.lesson) && (!S.group || c.group === S.group); });
+  }
+  function pool(){ var c = filt(deck().cards); return S.onlyStar ? c.filter(function(x){ return x.star; }) : c; }
+  function cardById(id){ return deck().cards.find(function(c){ return c.id === id; }); }
+  function promptSide(c){ return (c.cloze || S.dir === 'front') ? 'front' : 'back'; }
+  function ansSide(c){ return promptSide(c) === 'front' ? 'back' : 'front'; }
+  function promptOf(c){ return c[promptSide(c)]; }
+  function ansOf(c){ return c[ansSide(c)]; }
+  function sideHtml(c, side){
+    var h = esc(c[side]);
+    if(side === 'front' && !c.cloze){
+      if(c.pos) h += '<span class="pos">' + esc(c.pos) + '</span>';
+      if(c.plus) h += '<span class="pos plus" title="Từ đánh dấu [+]">+</span>';
+    }
+    return h;
+  }
+  function shortLesson(l){ var m = /(\d+)/.exec(l || ''); return m ? 'Bài ' + m[1] : (l || ''); }
+  function metaOf(c){ return [shortLesson(c.lesson), c.group].filter(Boolean).join(' · '); }
+  function keyOf(){ return [S.cur, S.dir, S.onlyStar, S.lesson, S.group, deck().cards.length, pool().length].join('|'); }
+  function sayText(c){ return c.say || c.front; }
+  function speak(t){
+    try{ speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9; speechSynthesis.speak(u); }catch(e){}
+  }
+  function emptyMsg(){
+    if(!deck().cards.length) return 'Bộ thẻ này chưa có thẻ nào.';
+    if(S.onlyStar && !filt(deck().cards).some(function(c){ return c.star; })) return 'Chưa có thẻ nào gắn sao trong phạm vi đã chọn.';
+    return 'Không có thẻ nào khớp bộ lọc hiện tại.';
+  }
+  function emptyBox(msg){
+    return '<div class="empty"><p>' + msg + '</p><button class="btn primary" data-go="make">Thêm tài liệu</button></div>';
+  }
+  function resetSessions(){ fs = qz = ty = null; }
+
+  /* ---------- Thanh chọn bộ và bộ lọc ---------- */
+  function refreshSel(){
+    $('deckSel').innerHTML = S.decks.map(function(d){
+      return '<option value="' + d.id + '"' + (d.id === S.cur ? ' selected' : '') + '>' + esc(d.name) + ' (' + d.cards.length + ')</option>';
+    }).join('');
+  }
+  function fillSel(id, vals, allLabel, cur){
+    $(id).innerHTML = '<option value="">' + allLabel + '</option>' + vals.map(function(v){
+      return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>';
+    }).join('');
+  }
+  function refreshFilters(){
+    var cs = deck().cards, L = uniq(cs.map(function(c){ return c.lesson; }));
+    if(S.lesson && L.indexOf(S.lesson) < 0) S.lesson = '';
+    var G = uniq(cs.filter(function(c){ return !S.lesson || c.lesson === S.lesson; }).map(function(c){ return c.group; }));
+    if(S.group && G.indexOf(S.group) < 0) S.group = '';
+    fillSel('fLesson', L, 'Tất cả bài', S.lesson);
+    fillSel('fGroup', G, 'Tất cả nhóm', S.group);
+    $('lessonWrap').hidden = L.length < 2;
+    $('groupWrap').hidden = G.length < 2;
+  }
+
+  /* ---------- Chuyển tab ---------- */
+  function show(v){
+    view = v;
+    ['make','flash','quiz','type','list'].forEach(function(n){ $('v-' + n).hidden = (n !== v); });
+    document.querySelectorAll('.tab').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.v === v)); });
+    var study = (v === 'flash' || v === 'quiz' || v === 'type');
+    $('opts').hidden = !(study || v === 'list');
+    $('dirSeg').hidden = !study;
+    $('starChk').hidden = !study;
+    if(v !== 'make') refreshFilters();
+    if(v === 'flash'){ if(!fs || fs.key !== keyOf()) flashStart(); else renderFlash(); }
+    if(v === 'quiz'){ if(!qz || qz.key !== keyOf()) quizStart(); else renderQuiz(); }
+    if(v === 'type'){ if(!ty || ty.key !== keyOf()) typeStart(); else renderType(); }
+    if(v === 'list') renderList();
+    if(v === 'make') updatePreview();
+  }
+
+  /* ---------- Thẻ lật ---------- */
+  function flashStart(list){
+    var ids = list || pool().map(function(c){ return c.id; });
+    fs = { key: keyOf(), order: shuffle(ids), i: 0, mark: {}, flipped: false };
+    renderFlash();
+  }
+  function renderFlash(){
+    var box = $('flashBox'), n;
+    if(!pool().length){ box.innerHTML = emptyBox(emptyMsg()); return; }
+    n = fs.order.length;
+    if(fs.i >= n){
+      var known = fs.order.filter(function(id){ return fs.mark[id] === 'k'; }).length;
+      var unk = fs.order.filter(function(id){ return fs.mark[id] !== 'k'; });
+      box.innerHTML = '<div class="sum"><h2>Hoàn thành vòng học</h2>' +
+        '<div class="big">' + known + '/' + n + '</div><p class="muted">thẻ đã thuộc</p>' +
+        '<div class="bar" style="width:100%"><i style="width:' + Math.round(known/n*100) + '%"></i></div>' +
+        '<div class="actions">' +
+        (unk.length ? '<button class="btn primary" data-act="again-unk">Học lại ' + unk.length + ' thẻ chưa thuộc</button>' : '') +
+        '<button class="btn" data-act="again-all">Học lại tất cả</button></div></div>';
+      return;
+    }
+    var c = cardById(fs.order[fs.i]);
+    if(!c){ fs.i++; renderFlash(); return; }
+    var meta = metaOf(c);
+    box.innerHTML =
+      '<div class="progress"><div class="bar"><i style="width:' + Math.round(fs.i/n*100) + '%"></i></div><span class="count">' + (fs.i+1) + ' / ' + n + '</span></div>' +
+      '<div class="scene" style="margin-block:16px"><div class="card3d' + (fs.flipped ? ' flipped' : '') + '" data-act="flip" role="button" tabindex="0" aria-label="Lật thẻ">' +
+        '<div class="face"><span class="tag">' + (c.cloze ? 'Điền từ' : (promptSide(c) === 'front' ? 'Từ' : 'Nghĩa')) + '</span><div class="t">' + sideHtml(c, promptSide(c)) + '</div>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') + '</div>' +
+        '<div class="face back"><span class="tag">Đáp án</span><div class="t">' + sideHtml(c, ansSide(c)) + '</div>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') + '</div>' +
+      '</div></div>' +
+      '<div class="actions" style="margin-bottom:10px">' +
+        '<button class="iconbtn' + (c.star ? ' on' : '') + '" data-act="star" aria-label="Gắn sao" aria-pressed="' + !!c.star + '">★</button>' +
+        '<button class="iconbtn" data-act="say" aria-label="Đọc to">🔊</button>' +
+      '</div>' +
+      '<div class="actions">' +
+        '<button class="btn" data-act="prev"' + (fs.i === 0 ? ' disabled' : '') + '>Trước</button>' +
+        '<button class="btn bad" data-act="unk">Chưa thuộc</button>' +
+        '<button class="btn good" data-act="known">Đã thuộc</button>' +
+        '<button class="btn" data-act="next">Bỏ qua</button>' +
+      '</div>' +
+      '<p class="hintkeys" style="margin-top:12px"><kbd>Space</kbd> lật · <kbd>←</kbd> <kbd>→</kbd> chuyển thẻ · <kbd>1</kbd> chưa thuộc · <kbd>2</kbd> đã thuộc</p>';
+  }
+  function flashGo(d){ fs.i = Math.max(0, fs.i + d); fs.flipped = false; renderFlash(); }
+  $('flashBox').addEventListener('click', function(e){
+    var go = e.target.closest('[data-go]'); if(go){ show(go.dataset.go); return; }
+    var b = e.target.closest('[data-act]'); if(!b || !fs) return;
+    var a = b.dataset.act, c = fs.order[fs.i] ? cardById(fs.order[fs.i]) : null;
+    if(a === 'flip'){ fs.flipped = !fs.flipped; var el = document.querySelector('#flashBox .card3d'); if(el) el.classList.toggle('flipped', fs.flipped); }
+    else if(a === 'star' && c){ c.star = !c.star; save(); renderFlash(); }
+    else if(a === 'say' && c){ speak(sayText(c)); }
+    else if(a === 'prev'){ flashGo(-1); }
+    else if(a === 'next'){ flashGo(1); }
+    else if(a === 'known'){ fs.mark[fs.order[fs.i]] = 'k'; flashGo(1); }
+    else if(a === 'unk'){ fs.mark[fs.order[fs.i]] = 'u'; flashGo(1); }
+    else if(a === 'again-unk'){ flashStart(fs.order.filter(function(id){ return fs.mark[id] !== 'k'; })); }
+    else if(a === 'again-all'){ flashStart(); }
+  });
+  $('flashBox').addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card3d')){ e.preventDefault(); e.target.click(); }
+  });
+
+  /* ---------- Trắc nghiệm ---------- */
+  function norm(s){ return s.normalize('NFC').toLowerCase().replace(/[.,!?;:"“”'’()]/g, '').replace(/\s+/g, ' ').trim(); }
+  function stripD(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
+
+  function quizStart(list){
+    var ids = list || pool().map(function(c){ return c.id; });
+    qz = { key: keyOf(), order: shuffle(ids), i: 0, score: 0, answered: -1, wrong: [], opts: null };
+    renderQuiz();
+  }
+  function makeOptions(c){
+    var ans = ansOf(c), used = {}, pk = norm(promptOf(c)); used[norm(ans)] = 1;
+    var cand = shuffle(deck().cards.filter(function(x){ return x.id !== c.id && norm(promptOf(x)) !== pk; }));
+    cand = cand.filter(function(x){ return x.pos === c.pos; }).concat(cand.filter(function(x){ return x.pos !== c.pos; }));
+    var others = [];
+    cand.forEach(function(x){
+      if(others.length >= 3) return;
+      var k = norm(ansOf(x)); if(used[k]) return; used[k] = 1; others.push(x);
+    });
+    return shuffle([{ h: sideHtml(c, ansSide(c)), ok: true }].concat(others.map(function(x){ return { h: sideHtml(x, ansSide(x)), ok: false }; })));
+  }
+  function wrongList(ids){
+    return ids.length ? '<div class="wronglist"><b>Cần ôn lại</b>' + ids.map(function(id){
+      var c = cardById(id); return c ? '<div>' + esc(promptOf(c)) + ' → <b>' + esc(ansOf(c)) + '</b></div>' : '';
+    }).join('') + '</div>' : '';
+  }
+  function renderQuiz(){
+    var box = $('quizBox'), n;
+    if(deck().cards.length < 2){ box.innerHTML = emptyBox('Cần ít nhất 2 thẻ để làm trắc nghiệm.'); return; }
+    if(!pool().length){ box.innerHTML = emptyBox(emptyMsg()); return; }
+    n = qz.order.length;
+    if(qz.i >= n){
+      box.innerHTML = '<div class="sum"><h2>Kết quả</h2><div class="big">' + qz.score + '/' + n + '</div>' +
+        '<p class="muted">câu đúng</p><div class="bar" style="width:100%"><i style="width:' + Math.round(qz.score/n*100) + '%"></i></div>' +
+        wrongList(qz.wrong) +
+        '<div class="actions">' + (qz.wrong.length ? '<button class="btn primary" data-act="redo-wrong">Làm lại câu sai</button>' : '') +
+        '<button class="btn" data-act="redo-all">Làm lại từ đầu</button></div></div>';
+      return;
+    }
+    var c = cardById(qz.order[qz.i]);
+    if(!c){ qz.i++; renderQuiz(); return; }
+    if(!qz.opts) qz.opts = makeOptions(c);
+    var done = qz.answered >= 0, meta = metaOf(c);
+    box.innerHTML =
+      '<div class="progress"><div class="bar"><i style="width:' + Math.round(qz.i/n*100) + '%"></i></div><span class="count">' + (qz.i+1) + ' / ' + n + '</span></div>' +
+      '<div style="margin-block:14px;display:grid;gap:4px"><div class="qwrap"><div class="q">' + sideHtml(c, promptSide(c)) + '</div>' +
+        (promptSide(c) === 'front' ? '<button class="iconbtn" data-act="say" aria-label="Đọc to">🔊</button>' : '') + '</div>' +
+        (meta ? '<div class="qmeta">' + esc(meta) + '</div>' : '') + '</div>' +
+      '<div class="choices">' + qz.opts.map(function(o, k){
+        var cls = 'choice' + (done ? (o.ok ? ' ok' : (k === qz.answered ? ' no' : '')) : '');
+        return '<button class="' + cls + '" data-opt="' + k + '"' + (done ? ' disabled' : '') + '><span class="n">' + (k+1) + '</span><span>' + o.h + '</span></button>';
+      }).join('') + '</div>' +
+      (done ? '<div class="actions" style="margin-top:14px"><button class="btn primary" id="qNext" data-act="qnext">' + (qz.i + 1 >= n ? 'Xem kết quả' : 'Câu tiếp') + '</button></div>' : '');
+    if(done){ var nb = $('qNext'); if(nb) nb.focus(); }
+  }
+  function quizPick(k){
+    if(qz.answered >= 0 || !qz.opts[k]) return;
+    qz.answered = k;
+    var c = cardById(qz.order[qz.i]);
+    if(qz.opts[k].ok) qz.score++; else if(c) qz.wrong.push(c.id);
+    renderQuiz();
+  }
+  function quizNext(){ qz.i++; qz.answered = -1; qz.opts = null; renderQuiz(); }
+  $('quizBox').addEventListener('click', function(e){
+    var go = e.target.closest('[data-go]'); if(go){ show(go.dataset.go); return; }
+    var o = e.target.closest('[data-opt]'); if(o && qz){ quizPick(Number(o.dataset.opt)); return; }
+    var b = e.target.closest('[data-act]'); if(!b || !qz) return;
+    var a = b.dataset.act;
+    if(a === 'qnext') quizNext();
+    else if(a === 'say'){ var c = cardById(qz.order[qz.i]); if(c) speak(sayText(c)); }
+    else if(a === 'redo-wrong') quizStart(qz.wrong.slice());
+    else if(a === 'redo-all') quizStart();
+  });
+
+  /* ---------- Gõ đáp án ---------- */
+  function typeStart(list){
+    var ids = list || pool().map(function(c){ return c.id; });
+    ty = { key: keyOf(), order: shuffle(ids), i: 0, score: 0, state: 'ask', res: null, val: '', wrong: [] };
+    renderType();
+  }
+  function judge(input, c){
+    var n = norm(input);
+    if(!n) return 'empty';
+    var vars = [];
+    function add(a){
+      [a, a.replace(/\([^)]*\)/g, ' ')].forEach(function(b){
+        [b].concat(b.split(/[;,\/]/)).forEach(function(v){ v = norm(v); if(v && vars.indexOf(v) < 0) vars.push(v); });
+      });
+    }
+    add(ansOf(c));
+    var pk = norm(promptOf(c));
+    deck().cards.forEach(function(x){ if(x.id !== c.id && !x.cloze && norm(promptOf(x)) === pk) add(ansOf(x)); });
+    if(vars.indexOf(n) >= 0) return 'ok';
+    var nd = stripD(n);
+    if(vars.some(function(v){ return stripD(v) === nd; })) return 'near';
+    return 'no';
+  }
+  function renderType(){
+    var box = $('typeBox'), n;
+    if(!pool().length){ box.innerHTML = emptyBox(emptyMsg()); return; }
+    n = ty.order.length;
+    if(ty.i >= n){
+      box.innerHTML = '<div class="sum"><h2>Kết quả</h2><div class="big">' + ty.score + '/' + n + '</div>' +
+        '<p class="muted">câu đúng</p><div class="bar" style="width:100%"><i style="width:' + Math.round(ty.score/n*100) + '%"></i></div>' +
+        wrongList(ty.wrong) +
+        '<div class="actions">' + (ty.wrong.length ? '<button class="btn primary" data-act="redo-wrong">Làm lại câu sai</button>' : '') +
+        '<button class="btn" data-act="redo-all">Làm lại từ đầu</button></div></div>';
+      return;
+    }
+    var c = cardById(ty.order[ty.i]);
+    if(!c){ ty.i++; renderType(); return; }
+    var checked = ty.state === 'checked', verdict = '', meta = metaOf(c);
+    if(checked){
+      var r = ty.res, okish = (r === 'ok' || r === 'near');
+      verdict = '<div class="verdict ' + (okish ? 'ok' : 'no') + '" aria-live="polite"><strong>' +
+        (r === 'ok' ? 'Chính xác' : r === 'near' ? 'Đúng, nhưng thiếu dấu' : 'Chưa đúng') + '</strong>' +
+        (r === 'ok' ? '' : '<span>Đáp án: ' + esc(ansOf(c)) + '</span>') + '</div>';
+    }
+    box.innerHTML =
+      '<div class="progress"><div class="bar"><i style="width:' + Math.round(ty.i/n*100) + '%"></i></div><span class="count">' + (ty.i+1) + ' / ' + n + '</span></div>' +
+      '<div style="margin-block:14px;display:grid;gap:4px"><div class="qwrap"><div class="q">' + sideHtml(c, promptSide(c)) + '</div>' +
+        (promptSide(c) === 'front' ? '<button class="iconbtn" data-act="say" aria-label="Đọc to">🔊</button>' : '') + '</div>' +
+        (meta ? '<div class="qmeta">' + esc(meta) + '</div>' : '') + '</div>' +
+      '<div style="display:grid;gap:12px">' +
+        '<input type="text" class="type-in" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án rồi nhấn Enter" aria-label="Đáp án của bạn" value="' + esc(ty.val) + '"' + (checked ? ' readonly' : '') + '>' +
+        verdict +
+        '<div class="actions" style="justify-content:flex-start">' +
+          (checked ? '<button class="btn primary" id="tyNext" data-act="next">' + (ty.i + 1 >= n ? 'Xem kết quả' : 'Câu tiếp') + '</button>'
+                   : '<button class="btn primary" data-act="check">Kiểm tra</button><button class="btn" data-act="skip">Không biết</button>') +
+        '</div></div>';
+    var el = checked ? $('tyNext') : $('tyIn');
+    if(el) el.focus();
+  }
+  function tyCheck(){
+    var inp = $('tyIn'); if(!inp) return;
+    var c = cardById(ty.order[ty.i]); if(!c) return;
+    var r = judge(inp.value, c);
+    if(r === 'empty') return;
+    ty.val = inp.value; ty.res = r; ty.state = 'checked';
+    if(r === 'ok' || r === 'near') ty.score++; else ty.wrong.push(c.id);
+    renderType();
+  }
+  function tySkip(){
+    var c = cardById(ty.order[ty.i]); if(!c) return;
+    ty.val = ''; ty.res = 'no'; ty.state = 'checked'; ty.wrong.push(c.id);
+    renderType();
+  }
+  function tyNext(){ ty.i++; ty.state = 'ask'; ty.res = null; ty.val = ''; renderType(); }
+  $('typeBox').addEventListener('click', function(e){
+    var go = e.target.closest('[data-go]'); if(go){ show(go.dataset.go); return; }
+    var b = e.target.closest('[data-act]'); if(!b || !ty) return;
+    var a = b.dataset.act;
+    if(a === 'check') tyCheck();
+    else if(a === 'skip') tySkip();
+    else if(a === 'next') tyNext();
+    else if(a === 'say'){ var c = cardById(ty.order[ty.i]); if(c) speak(sayText(c)); }
+    else if(a === 'redo-wrong') typeStart(ty.wrong.slice());
+    else if(a === 'redo-all') typeStart();
+  });
+  $('typeBox').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target.id === 'tyIn' && ty && ty.state === 'ask'){ e.preventDefault(); tyCheck(); }
+  });
+
+  /* ---------- Phím tắt chung ---------- */
+  document.addEventListener('keydown', function(e){
+    var t = e.target, tag = t && t.tagName;
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    if(view === 'flash' && fs && fs.i < fs.order.length){
+      if(e.key === ' ' && !(t.classList && t.classList.contains('card3d')) && tag !== 'BUTTON'){ e.preventDefault(); var el = document.querySelector('#flashBox .card3d'); if(el) el.click(); }
+      else if(e.key === 'ArrowRight'){ flashGo(1); }
+      else if(e.key === 'ArrowLeft'){ flashGo(-1); }
+      else if(e.key === '1'){ fs.mark[fs.order[fs.i]] = 'u'; flashGo(1); }
+      else if(e.key === '2'){ fs.mark[fs.order[fs.i]] = 'k'; flashGo(1); }
+    } else if(view === 'quiz' && qz && qz.i < qz.order.length){
+      if(/^[1-4]$/.test(e.key)){ quizPick(Number(e.key) - 1); }
+      else if(qz.answered >= 0 && e.key === 'ArrowRight'){ quizNext(); }
+    }
+  });
+
+  /* ---------- Danh sách thẻ ---------- */
+  function listMeta(c){
+    return [c.pos ? '(' + c.pos + ')' : '', c.plus ? '[+]' : '', shortLesson(c.lesson), c.group].filter(Boolean).join(' · ');
+  }
+  function renderList(){
+    var d = deck(), q = norm($('q').value || '');
+    var cs = filt(d.cards).filter(function(c){ return !q || norm(c.front).indexOf(q) >= 0 || norm(c.back).indexOf(q) >= 0; });
+    $('deckName').value = d.name;
+    $('cnt').textContent = cs.length + ' / ' + d.cards.length + ' thẻ';
+    $('exp').hidden = true;
+    $('rows').innerHTML = cs.length ? cs.map(function(c){
+      var m = listMeta(c);
+      return '<div class="cardrow" data-id="' + c.id + '">' +
+        '<button class="iconbtn c-star' + (c.star ? ' on' : '') + '" data-act="star" aria-label="Gắn sao" aria-pressed="' + !!c.star + '">★</button>' +
+        '<input type="text" class="c-front" id="f-' + c.id + '" data-f="front" value="' + esc(c.front) + '" aria-label="Từ hoặc cụm từ">' +
+        '<input type="text" class="c-back" id="b-' + c.id + '" data-f="back" value="' + esc(c.back) + '" aria-label="Nghĩa">' +
+        '<button class="iconbtn c-del" data-act="del" aria-label="Xóa thẻ">✕</button>' +
+        (m ? '<div class="c-meta">' + esc(m) + '</div>' : '') + '</div>';
+    }).join('') : '<p class="muted">' + (d.cards.length ? 'Không có thẻ nào khớp.' : 'Bộ này chưa có thẻ. Thêm thẻ ở trên hoặc dùng tab Thêm tài liệu.') + '</p>';
+  }
+  $('q').addEventListener('input', renderList);
+  $('rows').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]'); if(!b) return;
+    var row = b.closest('.cardrow'), c = cardById(row.dataset.id); if(!c) return;
+    if(b.dataset.act === 'star'){ c.star = !c.star; save(); b.classList.toggle('on', c.star); b.setAttribute('aria-pressed', String(c.star)); }
+    else if(b.dataset.act === 'del'){ var d = deck(); d.cards = d.cards.filter(function(x){ return x.id !== c.id; }); save(); resetSessions(); refreshSel(); refreshFilters(); renderList(); }
+  });
+  $('rows').addEventListener('change', function(e){
+    var inp = e.target.closest('input[data-f]'); if(!inp) return;
+    var c = cardById(inp.closest('.cardrow').dataset.id); if(!c) return;
+    var v = inp.value.trim(); if(!v){ inp.value = c[inp.dataset.f]; return; }
+    c[inp.dataset.f] = v; save(); resetSessions();
+  });
+  function addCard(){
+    var f = $('addFront').value.trim(), b = $('addBack').value.trim();
+    if(!f || !b){ (f ? $('addBack') : $('addFront')).focus(); return; }
+    var c = { id: uid(), front: f, back: b, star: false };
+    if(S.lesson) c.lesson = S.lesson;
+    if(S.group) c.group = S.group;
+    deck().cards.unshift(c);
+    $('addFront').value = ''; $('addBack').value = '';
+    save(); resetSessions(); refreshSel(); renderList(); $('addFront').focus();
+  }
+  $('addBtn').addEventListener('click', addCard);
+  $('addBack').addEventListener('keydown', function(e){ if(e.key === 'Enter') addCard(); });
+  $('deckName').addEventListener('change', function(){
+    var v = this.value.trim(); if(v){ deck().name = v; save(); refreshSel(); } else { this.value = deck().name; }
+  });
+  $('copyAll').addEventListener('click', function(){
+    var txt = filt(deck().cards).map(function(c){ return c.front + (c.pos ? ' (' + c.pos + ')' : '') + ' - ' + c.back; }).join('\n');
+    var ex = $('exp'); ex.value = txt; ex.hidden = false;
+    var btn = this;
+    function fallback(){ ex.focus(); ex.select(); btn.textContent = 'Đã chọn sẵn, nhấn Ctrl+C'; }
+    try{
+      navigator.clipboard.writeText(txt).then(function(){ btn.textContent = 'Đã sao chép'; }, fallback);
+    }catch(e){ fallback(); }
+    setTimeout(function(){ btn.textContent = 'Sao chép dạng văn bản'; }, 2500);
+  });
+  var delTimer = null;
+  $('delDeck').addEventListener('click', function(){
+    var btn = this;
+    if(btn.dataset.sure !== '1'){
+      btn.dataset.sure = '1'; btn.textContent = 'Bấm lần nữa để xóa';
+      delTimer = setTimeout(function(){ btn.dataset.sure = ''; btn.textContent = 'Xóa bộ thẻ'; }, 3000);
+      return;
+    }
+    clearTimeout(delTimer); btn.dataset.sure = ''; btn.textContent = 'Xóa bộ thẻ';
+    S.decks = S.decks.filter(function(d){ return d.id !== S.cur; });
+    if(!S.decks.length){ S.decks = [{ id: uid(), name: 'Bộ thẻ mới', cards: [] }]; }
+    S.cur = S.decks[0].id; S.lesson = ''; S.group = '';
+    save(); resetSessions(); refreshSel(); refreshFilters(); renderList();
+  });
+
+  /* ---------- Thêm tài liệu ---------- */
+  function updatePreview(){
+    var raw = $('src').value, el = $('pv');
+    if(!raw.trim()){ el.textContent = 'Chưa có nội dung.'; return; }
+    var r = parseAny(raw, $('sep').value);
+    if(r.structured){
+      el.textContent = 'Nhận diện dữ liệu CSV: ' + r.cards.length + ' thẻ từ ' + r.lessons + ' bài' +
+        (r.skipped ? ', bỏ qua ' + r.skipped + ' dòng thiếu từ' : '') + '.';
+    } else {
+      el.textContent = 'Nhận diện ' + r.cards.length + ' thẻ: ' + r.pairs + ' cặp từ và nghĩa, ' + r.clozes + ' câu điền từ' +
+        (r.skipped ? ', bỏ qua ' + r.skipped + ' dòng không dùng được' : '') + '.';
+    }
+  }
+  $('src').addEventListener('input', updatePreview);
+  $('sep').addEventListener('change', updatePreview);
+  $('fileIn').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      $('src').value = String(rd.result || '');
+      if(!$('newName').value.trim()) $('newName').value = f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ');
+      updatePreview();
+    };
+    rd.readAsText(f);
+  });
+  $('makeBtn').addEventListener('click', function(){
+    var r = parseAny($('src').value, $('sep').value);
+    if(!r.cards.length){ $('pv').textContent = 'Không tìm thấy thẻ nào. Hãy chọn file CSV có tiêu đề hoặc dán nội dung dạng "từ - nghĩa".'; return; }
+    var mode = document.querySelector('input[name=target]:checked').value;
+    var cards = r.cards.map(function(c){
+      var o = { id: uid(), front: c.front, back: c.back, star: false };
+      ['say','cloze','pos','plus','lesson','group','note'].forEach(function(k){ if(c[k]) o[k] = c[k]; });
+      return o;
+    });
+    if(mode === 'add'){
+      var d = deck(), have = {};
+      d.cards.forEach(function(c){ have[ckey(c)] = 1; });
+      var fresh = cards.filter(function(c){ return !have[ckey(c)]; });
+      if(!fresh.length){
+        $('pv').textContent = 'Cả ' + cards.length + ' thẻ trong file đã có sẵn trong bộ "' + d.name + '", nên không thêm thẻ mới. Chọn "Tạo bộ thẻ mới" nếu muốn nhập thành một bộ riêng.';
+        return;
+      }
+      d.cards = d.cards.concat(fresh);
+    } else {
+      var name = $('newName').value.trim() || ('Bộ thẻ ' + new Date().toLocaleDateString('vi-VN'));
+      var nd = { id: uid(), name: name, cards: cards };
+      S.decks.push(nd); S.cur = nd.id; S.lesson = ''; S.group = '';
+    }
+    save(); resetSessions(); refreshSel();
+    $('src').value = ''; $('newName').value = '';
+    show('flash');
+  });
+
+  /* ---------- Tuỳ chọn học ---------- */
+  function setDir(d){
+    S.dir = d; $('dirFront').setAttribute('aria-pressed', String(d === 'front')); $('dirBack').setAttribute('aria-pressed', String(d === 'back'));
+    save(); resetSessions(); show(view);
+  }
+  $('dirFront').addEventListener('click', function(){ setDir('front'); });
+  $('dirBack').addEventListener('click', function(){ setDir('back'); });
+  $('onlyStar').addEventListener('change', function(){ S.onlyStar = this.checked; save(); resetSessions(); show(view); });
+  $('fLesson').addEventListener('change', function(){ S.lesson = this.value; S.group = ''; save(); resetSessions(); show(view); });
+  $('fGroup').addEventListener('change', function(){ S.group = this.value; save(); resetSessions(); show(view); });
+  $('deckSel').addEventListener('change', function(){ S.cur = this.value; S.lesson = ''; S.group = ''; save(); resetSessions(); show(view); });
+  document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.v); }); });
+
+  /* ---------- Khởi động ---------- */
+  function vocabDeck(){
+    var r = parseStructured(VOCAB_CSV);
+    return { id: VOCAB_ID, name: 'Từ vựng cần học', cards: r.cards.map(function(c){ c.id = uid(); c.star = false; return c; }) };
+  }
+  load();
+  if(!S.vocabSeeded){
+    S.decks = S.decks.filter(function(d){ return !(d.name === 'Từ vựng du lịch (bộ mẫu)' && d.cards.length === 10); });
+    S.decks.unshift(vocabDeck());
+    S.vocabSeeded = true; S.cur = VOCAB_ID; S.lesson = ''; S.group = '';
+    save();
+  }
+  if(!S.decks.some(function(d){ return d.id === S.cur; })) S.cur = S.decks[0].id;
+  $('onlyStar').checked = !!S.onlyStar;
+  $('dirFront').setAttribute('aria-pressed', String(S.dir === 'front'));
+  $('dirBack').setAttribute('aria-pressed', String(S.dir === 'back'));
+  refreshSel();
+  show('flash');
+})();
+</script>
+
+</body></html>
